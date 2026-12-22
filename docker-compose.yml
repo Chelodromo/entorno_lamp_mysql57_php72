@@ -9,8 +9,13 @@ services:
     volumes:
       - ./www:/var/www/html
       - ./config/apache/vhost.conf:/etc/apache2/sites-enabled/000-default.conf
+      - ./config/php/conf.d/java.ini:/usr/local/etc/php/conf.d/java.ini
+      # Misma ruta que producción: JavaBridge -> /opt/tomcat/webapps/JavaBridge
+      - ./tomcat/webapps:/opt/tomcat/webapps
+      - ./tomcat/webapps/JavaBridge:/var/www/html/eunsta/JavaBridge
     depends_on:
       - db
+      - tomcat
     networks:
       - lamp-network
 
@@ -32,6 +37,22 @@ services:
       - "3306:3306"
     networks:
       - lamp-network
+
+  tomcat:
+    build: ./config/tomcat
+    container_name: lamp_tomcat
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./tomcat/webapps:/usr/local/tomcat/webapps
+      # Jasper corre en este contenedor: necesita las mismas rutas que PHP
+      - ./www/eunsta:/var/www/html/eunsta
+    depends_on:
+      - db
+    networks:
+      lamp-network:
+        aliases:
+          - tomcat
 
 networks:
   lamp-network:

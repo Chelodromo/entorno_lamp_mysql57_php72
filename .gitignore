@@ -1,0 +1,53 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Datos de MySQL (volumen Docker, varios GB)
+mysql_data/
+
+# Proyectos PHP: cada uno tiene su propio repositorio (www/eunsta, Autogestion, Mia, etc.)
+www/
+
+# Backups SQL
+*.sql
+*.sql.gz
+*.dump
+
+# Entorno / secretos
+.env
+.env.*
+scripts/restore.env
+**/databases.yml
+**/google_credentials.php
+**/*firebase-service-account*.json
+**/*.pem
+**/*.key
+
+# Tomcat: WARs, JARs y librerías de JavaBridge (no versionar binarios)
+tomcat/artifacts/
+tomcat/webapps/**/*.war
+tomcat/webapps/**/*.jar
+tomcat/webapps/**/*.tar.gz
+tomcat/webapps/JavaBridge/WEB-INF/lib/
+tomcat/webapps/JavaBridge/WEB-INF/classes/
+tomcat/webapps/JavaBridge/WEB-INF/cgi/
+tomcat/webapps/JavaBridge/org/
+tomcat/webapps/**/*.class
+tomcat/webapps/ROOT/
+tomcat/logs/
+tomcat/temp/
+tomcat/work/
+
+# Caché y logs de Symfony / PHP
+**/cache/
+**/log/
+**/*.log
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Python / misc
+__pycache__/
+*.pyc

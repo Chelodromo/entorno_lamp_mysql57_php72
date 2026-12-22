@@ -95,6 +95,20 @@ docker exec -i lamp_symfony_db mysql -u root -proot nombre_bd < /ruta/a/tu/backu
 
 ---
 
+## Tomcat 8.5.53
+
+Servidor Java en el mismo stack (`lamp_tomcat`), puerto **8080**.
+
+```bash
+docker-compose up -d --build tomcat
+```
+
+- URL: http://localhost:8080
+- WARs: copiá los `.war` a `tomcat/webapps/` (se despliegan solos).
+- MySQL desde un servicio Java: host `db` (o `lamp_symfony_db`), puerto `3306`, user/pass `root`/`root`.
+
+---
+
 ## 🐛 Troubleshooting Común
 
 * **Error "Connection Refused":** Revisa que en `databases.yml` el host sea `db` y no `localhost`.
