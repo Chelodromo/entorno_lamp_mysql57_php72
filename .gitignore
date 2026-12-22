@@ -22,6 +22,11 @@ scripts/restore.env
 **/*firebase-service-account*.json
 **/*.pem
 **/*.key
+*.save
+
+# Conexiones JDBC con usuario/password (quedan solo en local)
+tomcat/webapps/JavaBridge/Conexion*.java
+tomcat/webapps/JavaBridge/ConMsSql.java
 
 # Tomcat: WARs, JARs y librerías de JavaBridge (no versionar binarios)
 tomcat/artifacts/
